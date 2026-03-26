@@ -1,0 +1,60 @@
+# Dyno Renovations Site
+
+A React + TypeScript + Vite + Tailwind CSS website for Dyno Renovations, based in Kitchener-Waterloo, Ontario.
+
+## Stack
+
+- **React 18** with TypeScript
+- **Vite** for fast dev/build
+- **Tailwind CSS** for styling
+- **Lucide React** for icons
+
+## Getting Started
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173) to view in browser.
+
+## Build for Production
+
+```bash
+npm run build
+npm run preview
+```
+
+## Project Structure
+
+```
+src/
+├── App.tsx                  # Root component
+├── main.tsx                 # Entry point
+├── index.css                # Tailwind + global styles
+└── components/
+    ├── Navbar.tsx           # Sticky navigation with scroll effect
+    ├── Hero.tsx             # Full-screen hero with background image
+    ├── WhyUs.tsx            # Stats bar + 4-step process
+    ├── Services.tsx         # 6-service grid
+    ├── Gallery.tsx          # Project photo grid
+    ├── Reviews.tsx          # Client testimonials
+    ├── CTABanner.tsx        # Mid-page call to action
+    ├── Contact.tsx          # Contact form
+    ├── Footer.tsx           # Footer with links
+    └── ui/
+        └── StickyCallButton.tsx  # Floating phone button
+
+public/
+├── kitchen-hero.webp
+├── bathroom.jpg
+├── living-room.jpeg
+└── kitchen-modern.webp
+```
+
+## Customisation
+
+- **Colors**: Edit `tailwind.config.js` — gold, cream, charcoal, stone
+- **Fonts**: Cormorant Garamond (display) + DM Sans (body) via Google Fonts in `index.html`
+- **Content**: Each component holds its own copy/data as a local `const` array — easy to find and edit
+- **Images**: Drop new images into `/public` and update the imports in `Hero.tsx`, `Gallery.tsx`, and `CTABanner.tsx`

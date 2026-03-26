@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: #faf8f4;
+    color: #1a1a18;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gold text-white px-9 py-4 text-xs tracking-[0.14em] uppercase font-medium transition-all duration-300 inline-block;
+  }
+  .btn-primary:hover {
+    @apply bg-gold-light -translate-y-0.5;
+  }
+  .btn-outline {
+    @apply text-white/85 text-xs tracking-[0.14em] uppercase font-normal flex items-center gap-2.5 transition-colors duration-300;
+  }
+  .btn-outline:hover {
+    @apply text-gold-light;
+  }
+  .section-tag {
+    @apply text-[0.72rem] tracking-[0.22em] uppercase text-gold font-medium mb-4 flex items-center gap-2.5;
+  }
+  .section-tag::before {
+    content: '';
+    @apply block w-7 h-px bg-gold;
+  }
+  .section-title {
+    @apply font-display font-light leading-tight text-charcoal;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+  }
+  .section-title em {
+    @apply italic text-gold not-italic;
+    font-style: italic !important;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Cormorant Garamond', serif;
+  }
+}
+
+/* Hero zoom animation */
+@keyframes heroZoom {
+  from { transform: scale(1.05); }
+  to   { transform: scale(1.0); }
+}
+.hero-zoom {
+  animation: heroZoom 8s ease-out forwards;
+}
+
+/* Fade up animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fadeUp 1.2s 0.3s both;
+}
+
+/* Project card overlay */
+.project-card .overlay { opacity: 0; transition: opacity 0.4s; }
+.project-card:hover .overlay { opacity: 1; }
+.project-card .card-info { opacity: 0; transform: translateY(8px); transition: all 0.4s; }
+.project-card:hover .card-info { opacity: 1; transform: translateY(0); }
+.project-card img { transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.project-card:hover img { transform: scale(1.05); }
+
+/* Service card underline */
+.service-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0;
+  height: 2px;
+  background: #b8935a;
+  transition: width 0.4s ease;
+}
+.service-card:hover::after { width: 100%; }
