@@ -58,3 +58,4 @@ public/
 - **Fonts**: Cormorant Garamond (display) + DM Sans (body) via Google Fonts in `index.html`
 - **Content**: Each component holds its own copy/data as a local `const` array — easy to find and edit
 - **Images**: Drop new images into `/public` and update the imports in `Hero.tsx`, `Gallery.tsx`, and `CTABanner.tsx`
+# dyno
